@@ -1,31 +1,102 @@
 package demo;
 
+import java.beans.Transient;
+import java.time.Duration;
+import java.util.List;
+import java.util.logging.Level;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
+import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Level;
-
-
-// import io.github.bonigarcia.wdm.WebDriverManager;
 import demo.wrappers.Wrappers;
 
-public class TestCases {
+    public class TestCases {
     ChromeDriver driver;
 
     /*
      * TODO: Write your tests here with testng @Test annotation. 
      * Follow `testCase01` `testCase02`... format or what is provided in instructions
      */
+    @Test
+    public void testCase01()throws InterruptedException{
+        System.out.println("Start Testcase: testcase01");
+        // driver.get("https://www.flipkart.com/");
+        // Thread.sleep(3000);
 
+        // try {
+        //       WebElement closePopup = driver.findElement(By.xpath("//span[contains(@class,'_30XB9F')]"));
+        //       closePopup.click();
+        // } catch (Exception e) {
+        //        System.out.println("No popup appeared.");
+        // }
+        
+        Wrappers.homePage(driver, By.xpath("//span[contains(@class,'_30XB9F')]"));
+        Thread.sleep(3000);
+      
+        //WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class,'Pke_EE')]"));
+       Wrappers.enterTextWrapper(driver, By.xpath("//input[contains(@class,'Pke_EE')]"), "Washing Machine");
+        
+        Thread.sleep(3000);
+
+       Wrappers.clickOnElementWrapper(driver, By.xpath("//div[contains(text(),'Popularity')]"));
+        Thread.sleep(3000);
+        int count = 0;
+
+     boolean success = Wrappers.searchStarRatingAndPrintCount(driver, By.xpath("//div[@class='_3LWZlK']"), 4.0);
+     Assert.assertTrue(success, "Rating count failed or no products found with rating ≤ 4.0");
+
+     Thread.sleep(3000);
+
+    }
+
+
+    @Test
+    public void testCase02()throws InterruptedException{
+        
+       System.out.println("Start Testcase: testcase02");
+       Wrappers.homePage(driver, By.xpath("//span[contains(@class,'_30XB9F')]") );
+       Thread.sleep(3000);
+        System.out.println("wait 1");
+
+       Wrappers.enterTextWrapper(driver, By.xpath("//input[contains(@class,'Pke_EE')]"), "iPhone");
+        Thread.sleep(3000);
+
+       boolean result = Wrappers.printTitleAndDiscountIphone(driver, By.xpath("//div[contains(@class,'UkUFwK')]"), 17);
+       Assert.assertTrue(result, "Percentage count failed or no products found with percentage greater than 17%");
+
+       System.out.println("End Testcase: testcase02");
+    }
+
+    @Test
+    public void testCase03()throws InterruptedException{
+        System.out.println("Start Testcase: testcase03");
+         Wrappers.homePage(driver, By.xpath("//span[contains(@class,'_30XB9F')]") );
+       Thread.sleep(3000);
+        System.out.println("wait 1");
+
+       Wrappers.enterTextWrapper(driver, By.xpath("//input[contains(@class,'Pke_EE')]"), "Coffee Mug");
+        Thread.sleep(3000);
+
+       Wrappers.clickOnElementWrapper(driver, By.xpath("//div[contains(@title,'4★ & above')]"));
+        Thread.sleep(3000);
+
+     boolean result = Wrappers.printTitleAndImageUrlofCoffeeMug(driver, By.xpath("//span[contains(text(),'(') and contains(text(),')')]"));
+        Thread.sleep(3000);
+         Assert.assertTrue(result, "Failed to extract title/image for review count");
+
+         System.out.println("End Testcase: testcase03");
+
+     
+    }
      
     /*
      * Do not change the provided methods unless necessary, they will help in automation and assessment
